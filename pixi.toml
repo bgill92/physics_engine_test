@@ -1,0 +1,13 @@
+[workspace]
+name = "physics2d"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-64", "osx-arm64"]
+
+[dependencies]
+sdl2 = ">=2.30"
+cxx-compiler = "*"
+
+[tasks]
+build = "g++ -std=c++17 -O2 -Wall -Wextra -Isrc src/physics.cpp src/main.cpp -o engine -I$CONDA_PREFIX/include -L$CONDA_PREFIX/lib -lSDL2 -Wl,-rpath,$CONDA_PREFIX/lib"
+test = "g++ -std=c++17 -O2 -Wall -Wextra -Isrc src/physics.cpp src/test_physics.cpp -o test_engine && ./test_engine"
+run = { cmd = "./engine", depends-on = ["build"] }
