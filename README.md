@@ -39,4 +39,3 @@ to quit.
 New joints: copy `PivotJoint` — implement `solve()` (velocity constraint)
 and add it to `World::joints`. The solver loop in `World::step` calls all
 joints each iteration.# physics_engine_test
-# physics_engine_test
